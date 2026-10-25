@@ -95,6 +95,9 @@ def build_portrait():
 # --------------------------------------------------------------------------
 # slug -> (source stem, usable height fraction, horizontal anchor)
 CAPTURES = {
+    "maison-croustille":     ("maisoncroustille_com", 1.0, "c"),
+    "lombayo-consulting":    ("lombayo_consulting_com", 1.0, "c"),
+    "rdc-coeur-afrique":     ("rdccoeurafrique_com", 1.0, "c"),
     "e-visa":                ("e-visa_mubuanga_com", 1.0, "c"),
     "dgm":                   ("dgm_mubuanga_com", 1.0, "c"),
     "daylora":               ("daylora_co", 1.0, "c"),
@@ -121,6 +124,8 @@ DESKTOP_RATIO = 1.6  # 16:10
 
 # Display names for the social cards, keyed by slug (mirrors src/data/projects.ts).
 NAMES = {
+    "maison-croustille": "Maison Croustille", "lombayo-consulting": "Lombayo Consulting",
+    "rdc-coeur-afrique": "RDC Cœur de l'Afrique",
     "e-visa": "E-Visa RDC", "dgm": "DGM", "daylora": "Daylora",
     "mboka-hub": "Mboka Hub", "bloc-leopards": "Bloc Léopards",
     "salon-congo-paris": "Congo à Paris", "tselem-studio": "TSELEM Studio",

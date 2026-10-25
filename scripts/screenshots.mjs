@@ -13,11 +13,14 @@ import { existsSync } from "fs";
 // Usage: `npm run captures` for everything, or `npm run captures -- <name> …`
 // to recapture only some sites.
 const urls = [
+  ["https://maisoncroustille.com/", "maisoncroustille_com"],
+  ["https://lombayo-consulting.com/", "lombayo_consulting_com"],
+  ["https://rdccoeurafrique.com/", "rdccoeurafrique_com"],
   ["https://salon.congonaparis.fr/", "salon_congonaparis_fr"],
   ["https://mbokahub.com/", "mbokahub_com"],
   ["https://tselemrdc.com/", "tselemrdc_com"],
   ["https://e-visa.mubuanga.com/", "e-visa_mubuanga_com"],
-  ["https://blocleopards.mubuanga.com/", "blocleopards_mubuanga_com"],
+  ["https://blocleopards.com/", "blocleopards_mubuanga_com"],
   ["https://momento.wedding/", "momento_wedding"],
   ["https://u-moja.org/", "u-moja_org"],
   ["https://dgm.mubuanga.com/", "dgm_mubuanga_com"],

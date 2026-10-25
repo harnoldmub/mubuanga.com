@@ -31,9 +31,169 @@ export type Project = {
   featured?: number;
   /** Listed, but no capture, link or case study until it launches. */
   comingSoon?: boolean;
+  /** Temporarily off the site entirely (kept here to switch back on). */
+  hidden?: boolean;
 };
 
-export const projects: readonly Project[] = [
+const allProjects: readonly Project[] = [
+  {
+    slug: "awa-network",
+    name: "AWA Network",
+    year: "2026",
+    category: "Fintech",
+    role: "Conception · Développement",
+    url: "http://awanetwork.com/",
+    tagline: "Une intégration, tous les Mobile Money de la RDC.",
+    summary:
+      "La vitrine produit d'une plateforme de paiement qui connecte les entreprises à Orange Money, Airtel Money, Africell et M-Pesa via une seule intégration.",
+    stack: ["Next.js", "API", "Documentation produit"],
+    context:
+      "En RDC, encaisser en ligne veut dire s'intégrer séparément à chaque opérateur mobile. Pour une entreprise, c'est autant de contrats, de formats et de dettes techniques.",
+    challenge:
+      "Expliquer une valeur d'agrégation technique à des décideurs non techniques, tout en restant crédible auprès des équipes qui vont réellement intégrer l'API.",
+    solution:
+      "Une page qui pose la promesse en une phrase, montre les opérateurs couverts comme preuve immédiate, puis descend progressivement vers le détail technique et la demande d'accès.",
+    contribution: [
+      "Conception de la page produit et du discours",
+      "Développement de l'interface",
+      "Parcours de demande d'accès",
+    ],
+    features: [
+      "Présentation de la couverture opérateurs",
+      "Parcours de demande d'intégration",
+      "FAQ et documentation",
+      "Espace partenaires",
+    ],
+    featured: 1,
+  },
+  {
+    slug: "bloc-leopards",
+    name: "Bloc Léopards",
+    year: "2025",
+    category: "Plateforme communauté",
+    role: "Conception · Développement · Direction artistique",
+    url: "https://blocleopards.com/",
+    tagline: "Une tribune numérique pour les supporters des Léopards.",
+    summary:
+      "Le point de ralliement digital du mouvement de supporters de la RD Congo : mobilisation avant match, charte du bloc, coordination des tribunes.",
+    stack: ["Astro", "React", "PostgreSQL", "Direction artistique"],
+    context:
+      "Un mouvement de supporters existe d'abord dans la rue et dans le stade. Sa version numérique doit servir la mobilisation réelle — annoncer, rassembler, coordonner — et pas simplement raconter.",
+    challenge:
+      "Traduire l'énergie d'une tribune dans une interface, sans tomber dans le site de club générique. Il fallait un objet visuel qui ait le volume, le bruit et les couleurs du mouvement, tout en restant lisible sur un téléphone au milieu d'une foule.",
+    solution:
+      "Une direction artistique construite sur le jaune et le bleu de la sélection, une typographie de tribune, et une structure qui met en avant l'action à faire maintenant : rejoindre le bloc, voir la mobilisation du prochain match, connaître les règles du groupe.",
+    contribution: [
+      "Direction artistique et système visuel",
+      "Développement du site et de l'espace de mobilisation",
+      "Modèle de données membres et événements",
+      "Mise en production et déploiement",
+    ],
+    features: [
+      "Mobilisation par match",
+      "Adhésion au bloc",
+      "Charte et piliers du mouvement",
+      "Actualités et médias",
+      "Bandeau d'annonces les jours de match",
+    ],
+    featured: 2,
+  },
+  {
+    slug: "rdc-coeur-afrique",
+    name: "RDC Cœur de l'Afrique",
+    year: "2026",
+    category: "Marque-pays",
+    role: "Conception · Développement · Direction artistique",
+    url: "https://rdccoeurafrique.com/",
+    tagline: "La marque-pays qui porte l'image de la RD Congo dans le monde.",
+    summary:
+      "Le site de la marque-pays RDC Cœur de l'Afrique : sport, culture et opportunités économiques réunis dans un récit unique, en français et en anglais, autour des partenariats avec l'AS Monaco et le FC Barcelone.",
+    stack: ["Astro", "Bilingue FR / EN", "Direction artistique"],
+    context:
+      "Les maillots portés sur les terrains d'Europe donnent à la RD Congo une visibilité inédite. La marque-pays devait transformer cette visibilité sportive en image culturelle forte, puis en confiance pour les investisseurs.",
+    challenge:
+      "Tenir trois publics dans un même site — supporters, curieux de culture, investisseurs — et passer de l'émotion du sport aux chiffres de l'économie sans rupture de ton, avec un registre institutionnel à la hauteur d'un État.",
+    solution:
+      "Une architecture en quatre verbes — Vibrer, Ressentir, Investir, Rayonner — qui structure la navigation comme le récit, des pages dédiées au sport, à la culture et aux opportunités, des histoires, une médiathèque et une version anglaise complète.",
+    contribution: [
+      "Direction artistique et architecture de la marque",
+      "Développement du site et des gabarits éditoriaux",
+      "Version française et anglaise",
+      "Actualités, histoires et médiathèque",
+    ],
+    features: [
+      "Parcours Vibrer, Ressentir, Investir, Rayonner",
+      "Sport et partenariats internationaux",
+      "Culture et patrimoine",
+      "Opportunités d'investissement",
+      "Actualités, histoires et médiathèque",
+      "Site bilingue FR / EN",
+    ],
+    featured: 3,
+  },
+  {
+    slug: "lombayo-consulting",
+    name: "Lombayo Consulting",
+    year: "2026",
+    category: "Site vitrine premium",
+    role: "Conception · Développement · Direction artistique",
+    url: "https://lombayo-consulting.com/",
+    tagline: "Comprendre la valeur. Connecter les opportunités.",
+    summary:
+      "Le site d'un cabinet de conseil et de négociation installé entre Dubaï et la Belgique : six univers d'expertise, une méthode, et un premier échange à engager.",
+    stack: ["Astro", "Node.js", "Resend"],
+    context:
+      "Le cabinet travaille dans la discrétion, sur des sujets où la confiance précède tout : investissement, actifs précieux, mise en relation internationale. Son site devait inspirer ce sérieux sans rien promettre de chiffré.",
+    challenge:
+      "Donner une présence premium à une activité dont une grande partie des missions reste confidentielle — sans inventer de références, de rendements ni de clients — et la rendre lisible en français comme en anglais.",
+    solution:
+      "Un noir dominant, de l'ivoire et un or rare ; une typographie éditoriale à très grande échelle ; une mise en scène au défilement qui déroule les univers puis la méthode. Le contenu suit le profil réel du cabinet, et tout ce qui n'est pas validé reste hors ligne.",
+    contribution: [
+      "Direction artistique et système typographique",
+      "Développement Astro et animations au défilement",
+      "Version française et anglaise",
+      "Formulaire de contact et envoi des demandes",
+    ],
+    features: [
+      "Six univers d'expertise",
+      "Méthode en quatre temps",
+      "Présence Dubaï, Europe et Afrique",
+      "Formulaire de premier échange",
+      "Site bilingue FR / EN",
+    ],
+    featured: 4,
+  },
+  {
+    slug: "maison-croustille",
+    name: "Maison Croustille",
+    year: "2026",
+    category: "Site vitrine premium",
+    role: "Conception · Développement · Direction artistique",
+    url: "https://maisoncroustille.com/",
+    tagline: "Des mikatés frits à la minute, servis chez vous.",
+    summary:
+      "Le site d'un comptoir à mikatés pour mariages, réceptions et événements d'entreprise : une vitrine gourmande et un parcours de demande de devis guidé, étape par étape.",
+    stack: ["Astro", "React", "Envoi de devis"],
+    context:
+      "Maison Croustille installe son comptoir chez ses clients et cuit les beignets sur place, nappés et garnis à la demande. Ses demandes arrivaient surtout par messages, sans les informations utiles pour chiffrer un événement.",
+    challenge:
+      "Donner à un produit populaire et généreux une image premium, digne d'un traiteur de réception, tout en récoltant d'emblée tout ce qu'il faut pour établir un devis : date, lieu, nombre d'invités, formule.",
+    solution:
+      "Une direction chocolat et crème, une typographie fine et des mikatés en volume dans le héros ; puis une demande de devis en sept étapes courtes qui envoie directement une fiche complète à l'équipe.",
+    contribution: [
+      "Direction artistique et identité visuelle du site",
+      "Développement du site et du héros animé",
+      "Parcours de demande de devis",
+      "Envoi des demandes par e-mail",
+    ],
+    features: [
+      "Présentation du comptoir et des garnitures",
+      "Formules pour mariages et entreprises",
+      "Demande de devis guidée",
+      "Lien direct vers Instagram",
+    ],
+    featured: 5,
+  },
   {
     slug: "e-visa",
     name: "E-Visa RDC",
@@ -98,7 +258,7 @@ export const projects: readonly Project[] = [
       "Cagnotte et suivi des participations",
     ],
     outcome: "Produit en production, plusieurs mariages servis depuis la même base de code.",
-    featured: 6,
+    featured: 7,
   },
   {
     slug: "mboka-hub",
@@ -132,37 +292,6 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "bloc-leopards",
-    name: "Bloc Léopards",
-    year: "2025",
-    category: "Plateforme communauté",
-    role: "Conception · Développement · Direction artistique",
-    url: "https://blocleopards.mubuanga.com/",
-    tagline: "Une tribune numérique pour les supporters des Léopards.",
-    summary:
-      "Le point de ralliement digital du mouvement de supporters de la RD Congo : mobilisation avant match, charte du bloc, coordination des tribunes.",
-    stack: ["Astro", "React", "PostgreSQL", "Direction artistique"],
-    context:
-      "Un mouvement de supporters existe d'abord dans la rue et dans le stade. Sa version numérique doit servir la mobilisation réelle — annoncer, rassembler, coordonner — et pas simplement raconter.",
-    challenge:
-      "Traduire l'énergie d'une tribune dans une interface, sans tomber dans le site de club générique. Il fallait un objet visuel qui ait le volume, le bruit et les couleurs du mouvement, tout en restant lisible sur un téléphone au milieu d'une foule.",
-    solution:
-      "Une direction artistique construite sur le jaune et le bleu de la sélection, une typographie de tribune, et une structure qui met en avant l'action à faire maintenant : rejoindre le bloc, voir la mobilisation du prochain match, connaître les règles du groupe.",
-    contribution: [
-      "Direction artistique et système visuel",
-      "Développement du site et de l'espace de mobilisation",
-      "Modèle de données membres et événements",
-      "Mise en production et déploiement",
-    ],
-    features: [
-      "Mobilisation par match",
-      "Adhésion au bloc",
-      "Charte et piliers du mouvement",
-      "Actualités et médias",
-      "Bandeau d'annonces les jours de match",
-    ],
-  },
-  {
     slug: "amcros-institut",
     name: "Amcros Institut",
     year: "2026",
@@ -192,7 +321,7 @@ export const projects: readonly Project[] = [
       "Avis clientes",
       "Back-office des rendez-vous",
     ],
-    featured: 1,
+    hidden: true,
   },
   {
     slug: "amcros-events",
@@ -223,7 +352,7 @@ export const projects: readonly Project[] = [
       "Administration des demandes",
       "Version anglaise",
     ],
-    featured: 2,
+    hidden: true,
   },
   {
     slug: "avc",
@@ -255,7 +384,7 @@ export const projects: readonly Project[] = [
       "Adhésion et bénévolat",
       "Implantation internationale",
     ],
-    featured: 3,
+    featured: 6,
   },
   {
     slug: "agdtn",
@@ -411,36 +540,6 @@ export const projects: readonly Project[] = [
       "Réservation et prise de contact",
       "Direction artistique typographique",
     ],
-    featured: 7,
-  },
-  {
-    slug: "awa-network",
-    name: "AWA Network",
-    year: "2026",
-    category: "Fintech",
-    role: "Conception · Développement",
-    url: "http://awanetwork.com/",
-    tagline: "Une intégration, tous les Mobile Money de la RDC.",
-    summary:
-      "La vitrine produit d'une plateforme de paiement qui connecte les entreprises à Orange Money, Airtel Money, Africell et M-Pesa via une seule intégration.",
-    stack: ["Next.js", "API", "Documentation produit"],
-    context:
-      "En RDC, encaisser en ligne veut dire s'intégrer séparément à chaque opérateur mobile. Pour une entreprise, c'est autant de contrats, de formats et de dettes techniques.",
-    challenge:
-      "Expliquer une valeur d'agrégation technique à des décideurs non techniques, tout en restant crédible auprès des équipes qui vont réellement intégrer l'API.",
-    solution:
-      "Une page qui pose la promesse en une phrase, montre les opérateurs couverts comme preuve immédiate, puis descend progressivement vers le détail technique et la demande d'accès.",
-    contribution: [
-      "Conception de la page produit et du discours",
-      "Développement de l'interface",
-      "Parcours de demande d'accès",
-    ],
-    features: [
-      "Présentation de la couverture opérateurs",
-      "Parcours de demande d'intégration",
-      "FAQ et documentation",
-      "Espace partenaires",
-    ],
   },
   {
     slug: "u-moja",
@@ -470,7 +569,7 @@ export const projects: readonly Project[] = [
       "Suivi de progression public",
       "Paiement par carte",
     ],
-    featured: 4,
+    hidden: true,
   },
   {
     slug: "momento-wedding",
@@ -499,7 +598,6 @@ export const projects: readonly Project[] = [
       "Présentation des prestations",
       "Demande de réservation",
     ],
-    featured: 8,
   },
   {
     slug: "malkya",
@@ -558,7 +656,7 @@ export const projects: readonly Project[] = [
       "Boutique en ligne",
       "Devis et documents PDF",
     ],
-    featured: 5,
+    featured: 8,
   },
   {
     slug: "tselem-rdc",
@@ -662,6 +760,9 @@ export const projects: readonly Project[] = [
     features: ["Compte à rebours", "Confirmation de présence", "Informations pratiques"],
   },
 ];
+
+/** Everything the site shows: hidden projects are filtered out once, here. */
+export const projects = allProjects.filter((p) => !p.hidden);
 
 export const featuredProjects = projects
   .filter((p) => typeof p.featured === "number" && !p.comingSoon)

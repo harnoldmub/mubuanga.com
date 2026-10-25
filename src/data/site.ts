@@ -29,9 +29,9 @@ export const megaMenu: readonly { title: string; links: readonly MegaLink[] }[] 
   {
     title: "Sites premium",
     links: [
-      { label: "Cozy Intérieur", note: "Design d'intérieur", href: "/projets/cozy-interieur", image: "cozy-interieur" },
-      { label: "Maison Croustille", note: "Pâtisserie premium", href: null },
-      { label: "AMCROS Events", note: "Agence événementielle", href: "/projets/amcros-events", image: "amcros-events" },
+      { label: "Lombayo Consulting", note: "Conseil, Dubaï et Belgique", href: "/projets/lombayo-consulting", image: "lombayo-consulting" },
+      { label: "Maison Croustille", note: "Comptoir à mikatés", href: "/projets/maison-croustille", image: "maison-croustille" },
+      { label: "RDC Cœur de l'Afrique", note: "Marque-pays", href: "/projets/rdc-coeur-afrique", image: "rdc-coeur-afrique" },
       { label: "Stade des Martyrs", note: "Expérience 3D", href: null },
       { label: "Natacha & Ruddy", note: "Mariage", href: null },
     ],
@@ -67,7 +67,7 @@ export const services = [
     body: "Direction artistique, écriture de l'arborescence, motion et performance. Le site se charge vite, se lit bien sur un téléphone moyen et se met à jour sans développeur.",
     deliverables: ["Direction artistique", "Site vitrine ou éditorial", "Animations au défilement", "Référencement et mesure"],
     stack: ["Astro", "Next.js"],
-    examples: ["amcros-events", "avc", "cozy-interieur"],
+    examples: ["rdc-coeur-afrique", "lombayo-consulting", "maison-croustille"],
   },
   {
     id: "applications",
@@ -85,7 +85,7 @@ export const services = [
     body: "Modèle de données, rôles et permissions, tableaux de bord, imports et exports, journal des actions. Le genre d'outil que je construis aussi pour les services de la Ville de Lille.",
     deliverables: ["Modèle de données", "Rôles et permissions", "Tableaux de bord", "API et intégrations"],
     stack: ["Symfony", "API Platform", "Angular", "PostgreSQL"],
-    examples: ["amcros-institut", "daylora", "cozy-interieur"],
+    examples: ["daylora", "cozy-interieur"],
   },
   {
     id: "experiences",
