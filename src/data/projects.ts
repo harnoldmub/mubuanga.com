@@ -681,6 +681,7 @@ const allProjects: readonly Project[] = [
       "Parcours de réservation",
     ],
     features: ["Réalisations par univers", "Services", "Réservation", "Contact"],
+    hidden: true,
   },
   {
     slug: "fondation-noah-sadiki",

@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import ContactCta from "@/components/home/ContactCta";
-import Process from "@/components/home/Process";
 import Reveal from "@/components/ui/Reveal";
 import RevealLines from "@/components/ui/RevealLines";
 import { getProject, projectImage } from "@/data/projects";
@@ -117,7 +116,6 @@ export default function ServicesPage() {
         })}
       </div>
 
-      <Process />
       <ContactCta />
     </>
   );

@@ -1,6 +1,6 @@
 /**
  * Everything the new site says outside the case studies: navigation, the
- * mega menu, services, process and figures. Case studies stay in
+ * mega menu, services and figures. Case studies stay in
  * `projects.ts`; biography stays in `profile.ts`.
  */
 
@@ -95,34 +95,6 @@ export const services = [
     deliverables: ["Visualisation de données", "Assistant conversationnel", "Automatisation"],
     stack: ["API IA", "Automatisation"],
     examples: [],
-  },
-] as const;
-
-export const process = [
-  {
-    title: "Comprendre",
-    body: "Le métier avant l'outil. Qui utilise le produit, dans quelles conditions, et ce qui doit exister en premier.",
-    output: "Note de cadrage",
-  },
-  {
-    title: "Structurer",
-    body: "Arborescence, parcours, modèle de données. Les décisions qui coûtent cher plus tard se prennent ici.",
-    output: "Arborescence et parcours",
-  },
-  {
-    title: "Designer",
-    body: "Une direction artistique propre au projet, puis les écrans réels, sur téléphone d'abord.",
-    output: "Maquettes validées",
-  },
-  {
-    title: "Développer",
-    body: "Code lisible, déployé en continu sur un environnement que vous pouvez consulter chaque semaine.",
-    output: "Version de recette",
-  },
-  {
-    title: "Lancer",
-    body: "Mise en production, domaine, mesure d'audience, prise en main. Puis les corrections et les itérations.",
-    output: "Site ou produit en ligne",
   },
 ] as const;
 
