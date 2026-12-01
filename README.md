@@ -103,3 +103,25 @@ src/lib/            seo helpers, reveal hook, class merger
   anywhere. Its "Télécharger le RIB" button appears only when
   `public/assets/rib.pdf` actually exists; drop the document in and it shows
   up. Nothing generates a bank document.
+
+## Anniversaire
+
+La page à partager est `/anniversaire`. La boîte privée se trouve sur
+`/anniversaire/messages`. Les deux pages sont exclues de l’indexation.
+
+Appliquer `scripts/birthday.sql` à une base PostgreSQL, puis définir ces variables
+dans l’environnement serveur (ou dans `.env.local` en développement).
+
+| Variable | Valeur |
+| --- | --- |
+| `BIRTHDAY_DATABASE_URL` | URL PostgreSQL |
+| `BIRTHDAY_ADMIN_TOKEN` | Code d’accès aléatoire et long pour la boîte privée |
+| `BIRTHDAY_EQUITY` | Numéro de compte Equity |
+| `BIRTHDAY_ILLICOCASH` | Numéro Illicocash au format international |
+| `BIRTHDAY_WERO` | Numéro Wero au format international |
+| `BIRTHDAY_STRIPE_URL` | Lien Stripe Payment Links |
+| `BIRTHDAY_CLARITY_ID` | Identifiant du projet Microsoft Clarity |
+
+Dans Clarity, désactiver les cookies par défaut dans les paramètres du projet.
+Le script se charge sur la page anniversaire après acceptation de la mesure
+d’audience. Les formulaires et les coordonnées de paiement sont masqués.

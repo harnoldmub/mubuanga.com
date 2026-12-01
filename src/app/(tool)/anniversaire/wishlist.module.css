@@ -1,0 +1,222 @@
+.page {
+  flex: 1;
+  background: #f5f5f3;
+  color: #181817;
+}
+
+.shell {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 4rem;
+}
+
+.header {
+  max-width: 39rem;
+  margin-bottom: 2.5rem;
+}
+
+.date {
+  color: #55554e;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: .55rem 0 .75rem;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: .96;
+  letter-spacing: -.075em;
+}
+
+.intro {
+  max-width: 30rem;
+  color: #52524d;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.15rem;
+}
+
+.nav a,
+.choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid #dcdcd7;
+  border-radius: 999px;
+  background: #fff;
+  color: #181817;
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.nav a:hover,
+.choose:hover {
+  border-color: #181817;
+}
+
+.nav a:first-child {
+  border-color: #181817;
+  background: #181817;
+  color: #fff;
+}
+
+.catalogHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.catalogHeader h2,
+.panel h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
+.catalogHeader p,
+.detail,
+.source,
+.status {
+  color: #55554e;
+  font-size: .8rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.4vw, 1rem);
+}
+
+.tile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e6e5e0;
+  border-radius: clamp(.85rem, 2vw, 1.4rem);
+  background: #fff;
+  box-shadow: 0 3px 14px #19191505;
+}
+
+.visual {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1 / .95;
+  place-items: center;
+  background: #eeede9;
+}
+
+.photo {
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  padding: 10%;
+}
+
+.tileBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .38rem;
+  padding: clamp(.65rem, 1.35vw, 1rem);
+}
+
+.source {
+  font-size: .65rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.tileBody h3 {
+  font: 500 clamp(.95rem, 2vw, 1.25rem)/1.16 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.tileBody a {
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+.tileActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .65rem;
+  margin-top: auto;
+  padding-top: .2rem;
+}
+
+.choose {
+  padding-inline: .65rem;
+}
+
+.panels {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e6e5e0;
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2rem, 28rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #181817;
+  padding: 1.25rem;
+}
+
+.dialog::backdrop {
+  background: #18181766;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.dialogHeader button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 50%;
+  background: #f5f5f3;
+  font-size: 1.4rem;
+}
+
+@media (min-width: 42rem) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .panels { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 63rem) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
