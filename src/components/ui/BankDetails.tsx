@@ -4,12 +4,9 @@ import { useState } from "react";
 
 export type BankField = {
   label: string;
-  /** Shown as-is, grouped for reading. */
   value: string;
-  /** What actually lands on the clipboard — an IBAN is entered unspaced. */
   copyValue?: string;
   copyable?: boolean;
-  /** The one line the visitor came for. */
   primary?: boolean;
 };
 
@@ -26,10 +23,6 @@ function CopyIcon({ done }: { done: boolean }) {
   );
 }
 
-/**
- * The document block. Copying happens entirely in the browser — no request
- * leaves the page, and nothing about these details is sent anywhere.
- */
 export default function BankDetails({ fields }: { fields: readonly BankField[] }) {
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -43,27 +36,25 @@ export default function BankDetails({ fields }: { fields: readonly BankField[] }
     }
   };
 
-  const all = fields
-    .map((f) => `${f.label} : ${f.copyValue ?? f.value}`)
-    .join("\n");
+  const all = fields.map((f) => `${f.label} : ${f.copyValue ?? f.value}`).join("\n");
 
   return (
     <>
-      <div className="border border-paper-line bg-paper-soft">
+      <div className="border border-border bg-white">
         <dl>
           {fields.map((field) => {
             const isCopied = copied === field.label;
             return (
               <div
                 key={field.label}
-                className="flex items-start justify-between gap-4 border-b border-paper-line px-5 py-3.5 last:border-b-0 sm:px-6 sm:py-4"
+                className="flex items-start justify-between gap-4 border-b border-border px-5 py-3.5 last:border-b-0 sm:px-6 sm:py-4"
               >
                 <div className="min-w-0">
-                  <dt className="meta text-ink/45">{field.label}</dt>
+                  <dt className="eyebrow">{field.label}</dt>
                   <dd
                     className={
                       field.primary
-                        ? "mt-2 whitespace-nowrap font-mono tabular-nums text-[clamp(0.85rem,3.6vw,1.18rem)] tracking-[0.02em] text-ink"
+                        ? "mt-2 whitespace-nowrap font-mono text-[clamp(0.85rem,3.6vw,1.15rem)] tabular-nums text-ink"
                         : "mt-2 font-mono text-[clamp(0.85rem,3.2vw,1rem)] text-ink"
                     }
                   >
@@ -75,13 +66,11 @@ export default function BankDetails({ fields }: { fields: readonly BankField[] }
                   <button
                     type="button"
                     onClick={() => copy(field.label, field.copyValue ?? field.value)}
-                    className={`-mr-2 inline-flex min-h-11 shrink-0 items-center gap-2 px-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors duration-200 ${
-                      isCopied ? "text-gold" : "text-ink/40 hover:text-ink"
+                    className={`-mr-2 inline-flex min-h-11 shrink-0 items-center gap-2 px-2 font-mono text-[0.68rem] transition-colors duration-200 ${
+                      isCopied ? "text-accent" : "text-muted-aa hover:text-ink"
                     }`}
                     aria-label={`Copier ${field.label}`}
                   >
-                    {/* The prompt is desktop-only, the confirmation always shows —
-                        a silent icon flip is not feedback on a phone. */}
                     <span className={isCopied ? "inline" : "hidden sm:inline"}>
                       {isCopied ? "Copié" : "Copier"}
                     </span>
@@ -97,7 +86,7 @@ export default function BankDetails({ fields }: { fields: readonly BankField[] }
       <button
         type="button"
         onClick={() => copy("__all", all)}
-        className="btn btn-primary mt-3 w-full justify-center"
+        className="btn-primary mt-3 w-full justify-center"
       >
         {copied === "__all" ? "Coordonnées copiées" : "Copier les coordonnées"}
       </button>

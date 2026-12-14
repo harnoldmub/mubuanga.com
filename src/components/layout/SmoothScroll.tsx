@@ -1,49 +1,35 @@
 "use client";
 
-import { useEffect } from "react";
+import Lenis from "lenis";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
-/**
- * Lenis, deliberately restrained: a short lerp so the page still stops when the
- * visitor stops. No scroll hijacking, no section snapping. Disabled outright
- * for touch input and for anyone who asked for reduced motion.
- */
 export default function SmoothScroll() {
   const pathname = usePathname();
+  const disabled = pathname === "/contact" || pathname === "/cv";
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (reduced || coarse) return;
+    if (disabled) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let lenis: import("lenis").default | undefined;
-    let frame = 0;
-    let cancelled = false;
-
-    import("lenis").then(({ default: Lenis }) => {
-      if (cancelled) return;
-      lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, touchMultiplier: 1.6 });
-      const raf = (time: number) => {
-        lenis?.raf(time);
-        frame = requestAnimationFrame(raf);
-      };
-      frame = requestAnimationFrame(raf);
-      window.__lenis = lenis;
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
     });
 
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(frame);
-      lenis?.destroy();
-      window.__lenis = undefined;
+    let raf = 0;
+    const loop = (time: number) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(loop);
     };
-  }, []);
+    raf = requestAnimationFrame(loop);
 
-  // Route changes must land at the top, whichever scroller is active.
-  useEffect(() => {
-    window.__lenis?.scrollTo(0, { immediate: true });
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, [disabled]);
 
   return null;
 }

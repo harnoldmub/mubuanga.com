@@ -1,46 +1,43 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 
-/**
- * Pulls its child a few pixels toward the pointer. Deliberately weak — the
- * effect should be felt, not noticed.
- */
 export default function Magnetic({
   children,
-  strength = 0.28,
-  className,
+  className = "",
+  strength = 0.22,
 }: {
   children: ReactNode;
-  strength?: number;
   className?: string;
+  strength?: number;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduced = useReducedMotion();
-  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 22, mass: 0.4 });
-  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 22, mass: 0.4 });
+  const ref = useRef<HTMLDivElement>(null);
 
-  if (reduced) return <span className={className}>{children}</span>;
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+  };
+
+  const onLeave = () => {
+    if (ref.current) {
+      ref.current.style.transform = "translate3d(0, 0, 0)";
+    }
+  };
 
   return (
-    <motion.span
+    <div
       ref={ref}
-      className={className}
-      style={{ x, y, display: "inline-block" }}
-      onPointerMove={(event) => {
-        if (event.pointerType !== "mouse") return;
-        const rect = ref.current?.getBoundingClientRect();
-        if (!rect) return;
-        x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
-        y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
-      }}
-      onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className={`inline-block transition-transform duration-300 ease-expo ${className}`}
     >
       {children}
-    </motion.span>
+    </div>
   );
 }

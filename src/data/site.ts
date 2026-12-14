@@ -1,115 +1,109 @@
 /**
- * Everything the new site says outside the case studies: navigation, the
- * mega menu, services and figures. Case studies stay in
- * `projects.ts`; biography stays in `profile.ts`.
+ * Navigation, 6 expertises, chiffres clés et fuseaux horaires.
+ * Les études de cas restent dans `projects.ts` et la biographie dans `profile.ts`.
  */
 
 export const nav = [
-  { href: "/", label: "Accueil" },
-  { href: "/projets", label: "Projets", mega: true },
+  { href: "/projets", label: "Projets" },
   { href: "/services", label: "Services" },
-  { href: "/about", label: "À propos" },
-  { href: "/contact", label: "Contact" },
-] as const;
-
-/** `href: null` = the project exists but has no public page yet. */
-export type MegaLink = { label: string; note: string; href: string | null; image?: string };
-
-export const megaMenu: readonly { title: string; links: readonly MegaLink[] }[] = [
-  {
-    title: "Plateformes",
-    links: [
-      { label: "Daylora", note: "SaaS mariage", href: "/projets/daylora", image: "daylora" },
-      { label: "Livo", note: "Logistique B2B", href: null },
-      { label: "Bloc Léopards", note: "Communauté et billetterie", href: "/projets/bloc-leopards", image: "bloc-leopards" },
-      { label: "Or Vert Congo", note: "Événement, 3D, mobile", href: null },
-      { label: "AGDTN", note: "Église et communauté", href: null },
-    ],
-  },
-  {
-    title: "Sites premium",
-    links: [
-      { label: "Lombayo Consulting", note: "Conseil, Dubaï et Belgique", href: "/projets/lombayo-consulting", image: "lombayo-consulting" },
-      { label: "Maison Croustille", note: "Comptoir à mikatés", href: "/projets/maison-croustille", image: "maison-croustille" },
-      { label: "RDC Cœur de l'Afrique", note: "Marque-pays", href: "/projets/rdc-coeur-afrique", image: "rdc-coeur-afrique" },
-      { label: "Stade des Martyrs", note: "Expérience 3D", href: null },
-      { label: "Natacha & Ruddy", note: "Mariage", href: null },
-    ],
-  },
-  {
-    title: "Expériences",
-    links: [
-      { label: "Sites immersifs", note: "Animations et interactions", href: "/services#sites-premium" },
-      { label: "IA", note: "Assistants et automatisation", href: "/services#experiences" },
-      { label: "Mobile app", note: "Applications terrain", href: "/services#applications" },
-      { label: "Back-office", note: "Outils métier", href: "/services#back-office" },
-    ],
-  },
-];
-
-export const expertise = [
-  "Symfony",
-  "API Platform",
-  "React",
-  "Angular",
-  "IA",
-  "Railway",
-  "PostgreSQL",
-  "UX",
-  "Back-office",
+  { href: "/a-propos", label: "À propos" },
 ] as const;
 
 export const services = [
   {
-    id: "sites-premium",
-    title: "Sites premium",
-    lead: "Des sites qui posent une marque, une institution ou un événement au bon niveau.",
-    body: "Direction artistique, écriture de l'arborescence, motion et performance. Le site se charge vite, se lit bien sur un téléphone moyen et se met à jour sans développeur.",
-    deliverables: ["Direction artistique", "Site vitrine ou éditorial", "Animations au défilement", "Référencement et mesure"],
-    stack: ["Astro", "Next.js"],
+    id: "sites-internet",
+    number: "01",
+    title: "Sites internet",
+    lead: "Sites vitrines, corporate, institutionnels, portfolios, landing pages et expériences digitales premium.",
+    body: "Direction artistique sur-mesure, architecture éditoriale claire, animations fluides et performances optimales. Chaque site est conçu pour inspirer confiance dès les premières secondes et convertir vos visiteurs.",
+    deliverables: [
+      "Direction artistique & design UI/UX",
+      "Site vitrine, institutionnel ou marque-pays",
+      "Animations éditoriales & micro-interactions",
+      "SEO technique & Core Web Vitals",
+    ],
     examples: ["rdc-coeur-afrique", "lombayo-consulting", "maison-croustille"],
   },
   {
-    id: "applications",
-    title: "Applications web",
-    lead: "Des produits que des gens utilisent tous les jours : inscription, paiement, suivi.",
-    body: "Du parcours à la base de données : cadrage, maquettes, développement full-stack, mise en production et itérations. Version mobile ou application installable quand l'usage le demande.",
-    deliverables: ["Cadrage produit", "Parcours et maquettes", "Développement full-stack", "Application mobile"],
-    stack: ["React", "Next.js", "Node.js", "PostgreSQL"],
-    examples: ["daylora", "e-visa", "bloc-leopards"],
+    id: "applications-plateformes",
+    number: "02",
+    title: "Applications et plateformes",
+    lead: "Applications web, applications mobiles, plateformes métiers, SaaS et espaces clients.",
+    body: "De l'idée au produit en production : cadrage fonctionnel, modélisation des données, développement full-stack, paiements et suivi utilisateurs. Une interface claire, rapide et pensée pour un usage quotidien.",
+    deliverables: [
+      "Cadrage produit & architecture technique",
+      "Applications web & mobiles (PWA / React / Next.js)",
+      "Plateformes SaaS multi-tenant & espaces clients",
+      "Authentification, paiements & API",
+    ],
+    examples: ["daylora", "bloc-leopards", "awa-network"],
   },
   {
-    id: "back-office",
-    title: "Back-offices métier",
-    lead: "Les outils internes qui font tourner une organisation : droits, validations, exports.",
-    body: "Modèle de données, rôles et permissions, tableaux de bord, imports et exports, journal des actions. Le genre d'outil que je construis aussi pour les services de la Ville de Lille.",
-    deliverables: ["Modèle de données", "Rôles et permissions", "Tableaux de bord", "API et intégrations"],
-    stack: ["Symfony", "API Platform", "Angular", "PostgreSQL"],
-    examples: ["daylora", "cozy-interieur"],
+    id: "e-commerce",
+    number: "03",
+    title: "E-commerce",
+    lead: "Boutiques en ligne, marketplaces, paiements, gestion des commandes et fidélisation.",
+    body: "Des expériences d'achat rapides et rassurantes, adaptées au mobile et connectées aux moyens de paiement locaux ou internationaux (Stripe, Mobile Money, virements).",
+    deliverables: [
+      "Boutique en ligne & catalogue sur-mesure",
+      "Tunnel d'achat optimisé mobile-first",
+      "Paiement en ligne & Mobile Money",
+      "Gestion des stocks, commandes & clients",
+    ],
+    examples: ["cozy-interieur", "malkya"],
   },
   {
-    id: "experiences",
-    title: "Expériences IA",
-    lead: "Un assistant ou une automatisation quand ils servent vraiment le propos.",
-    body: "Assistants conversationnels branchés sur le contenu réel, tri et synthèse de demandes, visualisations de données, automatisations avec validation humaine.",
-    deliverables: ["Visualisation de données", "Assistant conversationnel", "Automatisation"],
-    stack: ["API IA", "Automatisation"],
+    id: "logiciels-gestion",
+    number: "04",
+    title: "Logiciels de gestion",
+    lead: "Back-offices, CRM, tableaux de bord, gestion des accès, workflows et automatisation des processus.",
+    body: "Des outils internes robustes qui structurent l'activité d'une organisation : gestion des droits et permissions, suivi des dossiers, validations métier, imports/exports et traçabilité complète.",
+    deliverables: [
+      "Back-offices métier & portails d'administration",
+      "CRM & outils de suivi opérationnel",
+      "Gestion fine des rôles & permissions",
+      "Tableaux de bord & exports automatisés",
+    ],
+    examples: ["amcros-institut", "e-visa", "daylora"],
+  },
+  {
+    id: "intelligence-artificielle",
+    number: "05",
+    title: "Intelligence artificielle",
+    lead: "Agents IA, assistants conversationnels, automatisation, intégration de modèles et traitement de données.",
+    body: "Des intégrations IA utiles et maîtrisées : assistants branchés sur vos données métier, qualification automatique de demandes, génération de synthèses et workflows automatisés avec validation humaine.",
+    deliverables: [
+      "Assistants conversationnels & agents métier",
+      "Automatisation de workflows (n8n, API)",
+      "Qualification & synthèse intelligente de demandes",
+      "Intégration de modèles LLM sécurisée",
+    ],
     examples: [],
+  },
+  {
+    id: "conseil-pilotage",
+    number: "06",
+    title: "Conseil et pilotage",
+    lead: "Cadrage, stratégie numérique, audit, accompagnement, architecture et gestion de projets.",
+    body: "Un interlocuteur unique capable de comprendre vos enjeux métier, de structurer la feuille de route, d'arbitrer les choix techniques et de piloter la réalisation jusqu'à la mise en production.",
+    deliverables: [
+      "Audit technique, UX & conversion",
+      "Cadrage fonctionnel & cahier des charges",
+      "Architecture logicielle & choix de stack",
+      "Direction & pilotage de projet de A à Z",
+    ],
+    examples: ["avc", "dgm"],
   },
 ] as const;
 
 export const figures = [
-  { value: "10+", label: "années d'expérience en développement et en pilotage de projets" },
+  { value: "10+", label: "années d'expérience en développement et pilotage" },
   { value: "6 500+", label: "demandes traitées sur une plateforme événementielle" },
-  { value: "3 pays", label: "projets livrés en France, en Belgique et en RDC" },
-  { value: "4 métiers", label: "web, mobile, back-office et IA, tenus par la même personne" },
+  { value: "3", label: "pays d'intervention : France, Belgique et RDC" },
 ] as const;
 
-export const cities = [
-  { name: "Kinshasa", lat: -4.32, lon: 15.31, hub: true, side: "right" },
-  { name: "Lille", lat: 50.63, lon: 3.06, side: "left" },
-  { name: "Bruxelles", lat: 50.85, lon: 4.35, side: "right" },
-  { name: "Paris", lat: 48.86, lon: 2.35, side: "below" },
-  { name: "Dubaï", lat: 25.2, lon: 55.27, side: "right" },
-  { name: "Montréal", lat: 45.5, lon: -73.57, side: "left" },
+export const liveClocks = [
+  { city: "Bruxelles", zone: "Europe/Brussels", code: "BRU" },
+  { city: "Lille", zone: "Europe/Paris", code: "LIL" },
+  { city: "Kinshasa", zone: "Africa/Kinshasa", code: "FIH" },
 ] as const;

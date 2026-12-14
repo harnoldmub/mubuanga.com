@@ -16,6 +16,19 @@ export const siteName = "Arnold Mubuanga";
 export const defaultDescription =
   "Arnold Mubuanga, développeur et chef de projet : sites premium, applications web, back-offices métier et expériences 3D ou IA pour des marques, institutions et événements, entre la France, la Belgique et la RDC.";
 
+/**
+ * Share preview: the brand icon as a small square, so WhatsApp shows a
+ * thumbnail next to the title instead of a large banner (workspace rule).
+ */
+export const shareImage = {
+  url: `${siteUrl}/share-icon.png`,
+  secureUrl: `${siteUrl}/share-icon.png`,
+  type: "image/png",
+  width: 256,
+  height: 256,
+  alt: "Arnold Mubuanga",
+};
+
 export function buildMetadata({
   title,
   description = defaultDescription,
@@ -44,11 +57,13 @@ export function buildMetadata({
       siteName,
       locale: "fr_FR",
       type,
+      images: [shareImage],
     },
     twitter: {
       card: "summary",
       title,
       description,
+      images: [shareImage.url],
     },
   };
 }
@@ -64,7 +79,7 @@ export const identityJsonLd = {
       alternateName: profile.shortName,
       url: siteUrl,
       email: `mailto:${profile.email}`,
-      jobTitle: "Software Engineer · Product Builder · IT Project Lead",
+      jobTitle: "Développeur et chef de projet informatique",
       description: defaultDescription,
       knowsAbout: [
         "Software engineering",

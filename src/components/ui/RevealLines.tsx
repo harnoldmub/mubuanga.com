@@ -1,76 +1,63 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { useReveal } from "@/lib/useReveal";
-import { cn } from "@/lib/utils";
-
-type Props = {
-  lines: readonly ReactNode[];
-  className?: string;
-  lineClassName?: string;
-  /** Seconds before the first line moves. */
-  delay?: number;
-  stagger?: number;
-  /** Above-the-fold headings reveal on mount instead of on scroll. */
-  immediate?: boolean;
-  /**
-   * Cap the size so the longest line still fits the column. Without it the
-   * mega scale only works up to about eleven characters, and any longer line
-   * silently wraps — so editing the copy could break the composition.
-   */
-  fit?: boolean;
-};
-
-/** Archivo's average uppercase advance, measured at these tracking values. */
-const AVG_ADVANCE = 0.6;
-/**
- * Usable width inside `.shell`. It tracks the viewport until the shell hits
- * its 1680px ceiling, after which the gutters cap at 4.5rem and the column
- * stops growing — so the fit has to stop growing with it.
- */
-const COLUMN = "min(90vw, 1536px)";
-
-/**
- * Each line rises out of its own clipping mask. The text is real text in the
- * DOM at all times — selectable, readable by assistive tech, and indexable.
- */
 export default function RevealLines({
   lines,
-  className,
-  lineClassName,
-  delay = 0,
-  stagger = 0.09,
   immediate = false,
-  fit = false,
-}: Props) {
-  const ref = useReveal<HTMLSpanElement>({ immediate, amount: 0.3 });
+  delay = 0,
+  className = "",
+}: {
+  lines: readonly string[];
+  immediate?: boolean;
+  delay?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(immediate);
 
-  const longest = fit
-    ? Math.max(...lines.map((line) => (typeof line === "string" ? line.length : 0)), 1)
-    : 0;
+  useEffect(() => {
+    if (immediate) {
+      const t = window.setTimeout(() => setShown(true), Math.max(0, delay * 1000));
+      return () => window.clearTimeout(t);
+    }
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, [immediate, delay]);
 
   return (
-    <span
-      ref={ref}
-      className={cn("block", className)}
-      data-reveal-group
-      style={
-        fit
-          ? {
-              fontSize: `min(1em, calc(${COLUMN} / ${(AVG_ADVANCE * longest).toFixed(2)}))`,
-            }
-          : undefined
-      }
-    >
+    <span ref={ref} className={`block ${className}`}>
       {lines.map((line, i) => (
         <span
-          key={i}
-          className="line-mask"
-          data-reveal-child
-          style={{ ["--reveal-delay" as string]: `${delay + i * stagger}s` }}
+          key={line + i}
+          className="reveal-line block overflow-hidden pb-[0.06em]"
+          data-shown={shown ? "true" : "false"}
         >
-          <span className={lineClassName}>{line}</span>
+          <span
+            style={{
+              transitionDelay: `${delay + i * 0.08}s`,
+            }}
+          >
+            {line}
+          </span>
         </span>
       ))}
     </span>

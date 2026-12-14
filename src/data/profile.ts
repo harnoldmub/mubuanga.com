@@ -7,7 +7,7 @@ export const profile = {
   name: "Arnold Mubuanga Yate",
   shortName: "AMY",
   role: "Développeur, chef de projet informatique, créateur de plateformes digitales",
-  eyebrow: "Software Engineer · Product Builder",
+  eyebrow: "Software Engineer, product Builder",
   email: "arnold@mubuanga.com",
   phone: "+33698827193",
   phoneDisplay: "+33 6 98 82 71 93",
@@ -18,11 +18,11 @@ export const profile = {
   instagramUrl: "https://www.instagram.com/harnold_mub/",
   linkedin: "https://www.linkedin.com/in/arnold-mubuanga-yate-149b7b151",
   github: "https://github.com/harnoldmub",
-  availability: "Ouvert aux missions et collaborations",
+  availability: "Disponible pour de nouveaux projets",
   // Hero
   heroLines: ["JE CONSTRUIS", "DES PRODUITS", "NUMÉRIQUES."] as const,
   heroSubtitle:
-    "Je transforme des idées, des besoins métiers et des opportunités en produits numériques réellement utilisables — de la conception à la mise en production.",
+    "Je transforme des idées, des besoins métiers et des opportunités en produits numériques utilisables au quotidien — de la conception à la mise en production.",
   // Manifesto
   manifestoWords: ["INGÉNIERIE", "PRODUIT", "MÉTIER"] as const,
   manifesto:
@@ -50,7 +50,7 @@ export const approach = [
   {
     step: "01",
     title: "Comprendre",
-    body: "Le métier avant l'outil. Je cadre le besoin réel, les contraintes et ce qui doit exister en premier.",
+    body: "Le métier avant l'outil. Je cadre le besoin, les contraintes et ce qui doit exister en premier.",
   },
   {
     step: "02",
@@ -73,7 +73,7 @@ export const capabilities = [
   {
     number: "01",
     title: "Produits numériques",
-    body: "Applications, plateformes et outils métier conçus pour un usage quotidien réel.",
+    body: "Applications, plateformes et outils métier conçus pour un usage quotidien.",
   },
   {
     number: "02",
@@ -124,7 +124,7 @@ export const experiences = [
     periodLabel: "Depuis novembre 2024",
     year: "2024",
     company: "Ville de Lille",
-    role: "Ingénieur en développement · Chef de projet informatique",
+    role: "Ingénieur en développement, chef de projet informatique",
     summary:
       "Je pilote et développe les applications métier des services municipaux et des associations lilloises, avec une double casquette technique et fonctionnelle.",
     highlights: [
@@ -141,7 +141,7 @@ export const experiences = [
     periodLabel: "2021 — 2024",
     year: "2021",
     company: "Dassault Systèmes",
-    role: "Software Engineering Specialist · 3DSearch, NETVIBES",
+    role: "Software Engineering Specialist, 3DSearch, NETVIBES",
     summary:
       "Développement de fonctionnalités stratégiques de 3DSearch, la plateforme de recherche transverse de la 3DEXPERIENCE, au sein de l'équipe R&D NETVIBES.",
     highlights: [
@@ -158,7 +158,7 @@ export const experiences = [
     periodLabel: "2018 — 2020",
     year: "2018",
     company: "Dassault Systèmes",
-    role: "Développeur Front-End · Alternance",
+    role: "Développeur Front-End, alternance",
     summary:
       "Développement d'interfaces et participation à l'évolution de la plateforme 3DSearch, en lien direct avec les équipes produit et design.",
     highlights: [
@@ -172,6 +172,11 @@ export const experiences = [
 ] as const;
 
 export const ventures = [
+  {
+    name: "DIZAYNA",
+    url: "https://dizayna.com/",
+    body: "Studio digital & agence produit — conception de sites premium, plateformes métier, applications et solutions d'automatisation.",
+  },
   {
     name: "Daylora",
     url: "https://daylora.co/",

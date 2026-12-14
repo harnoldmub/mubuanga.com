@@ -1,55 +1,47 @@
 import Link from "next/link";
 
-import Arcade404 from "@/components/games/Arcade404";
 import SiteChrome from "@/components/layout/SiteChrome";
-
 import RevealLines from "@/components/ui/RevealLines";
-import { ArrowLeft } from "@/components/ui/Icons";
 import { featuredProjects } from "@/data/projects";
 
 export default function NotFound() {
   return (
     <SiteChrome>
-      <section className="relative flex min-h-[100svh] flex-col justify-between pt-[var(--header-h)]">
+      <section className="flex min-h-[85svh] flex-col justify-between bg-paper pt-[calc(var(--header-h)+2rem)]">
+        <div className="shell flex flex-1 flex-col justify-center py-16">
+          <h1 className="mt-4 text-display font-semibold tracking-[-0.04em] text-ink">
+            <RevealLines lines={["Page introuvable."]} immediate delay={0.05} />
+          </h1>
+          <p className="measure mt-6 text-lead text-muted-aa">
+            L&apos;adresse demandée n&apos;existe pas ou a été déplacée. Vous pouvez revenir à
+            l&apos;accueil ou explorer les réalisations.
+          </p>
 
-      <div className="shell relative flex flex-1 flex-col justify-center py-16">
-        <p className="meta meta-gold">Erreur 404</p>
-        <h1 className="mt-6 font-display text-mega font-semibold text-paper">
-          <RevealLines lines={["404", "VOUS ÊTES", "HORS PISTE."]} immediate delay={0.1} fit />
-        </h1>
-        <p className="measure mt-8 text-lead text-paper/70">
-          Cette page n&apos;existe pas. Autant jouer un peu avant de repartir.
-        </p>
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Link href="/" className="btn btn-primary">
-            <ArrowLeft className="h-4 w-4" />
-            Retour à l&apos;accueil
-          </Link>
-          <Link href="/projets" className="btn btn-ghost">
-            Voir les projets
-          </Link>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link href="/" className="btn-primary">
+              <span>Retour à l&apos;accueil</span>
+            </Link>
+            <Link href="/projets" className="btn-outline">
+              <span>Voir les projets</span>
+            </Link>
+          </div>
         </div>
 
-        <Arcade404 />
-      </div>
-
-      <div className="shell relative border-t border-ink-line py-6">
-        <p className="meta">Projets récents</p>
-        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-          {featuredProjects.slice(0, 4).map((project) => (
-            <li key={project.slug}>
-              <Link
-                href={`/projets/${project.slug}`}
-                className="link-underline font-display text-lg font-medium tracking-[-0.02em] text-paper/70 hover:text-paper"
-               
-              >
-                {project.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <div className="shell border-t border-border py-8">
+          <p className="eyebrow">Projets récents</p>
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+            {featuredProjects.slice(0, 4).map((project) => (
+              <li key={project.slug}>
+                <Link
+                  href={`/projets/${project.slug}`}
+                  className="text-base font-medium text-ink underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                >
+                  {project.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </SiteChrome>
   );

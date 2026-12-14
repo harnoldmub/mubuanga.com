@@ -3,51 +3,79 @@ import type { Config } from "tailwindcss";
 const config: Config = {
   content: ["./src/components/**/*.{ts,tsx}", "./src/app/**/*.{ts,tsx}"],
   theme: {
-    // A closed palette, from the brief. Gold is the only accent and stays
-    // rare; Congo green and night blue exist for depth, never for text.
+    // Apple's web palette (apple.com): white and #F5F5F7 surfaces, #1D1D1F
+    // text, #6E6E73 secondary, #D2D2D7 hairlines, blue #0071E3 for actions.
     colors: {
       transparent: "transparent",
       current: "currentColor",
-      ink: {
-        DEFAULT: "#050505",
-        raised: "#0A0C10",
-        line: "rgba(244,241,234,0.12)",
-        soft: "rgba(244,241,234,0.06)",
-      },
-      night: { DEFAULT: "#07111F", deep: "#040A13" },
       paper: {
-        DEFAULT: "#F4F1EA",
-        line: "rgba(5,5,5,0.14)",
-        soft: "rgba(5,5,5,0.05)",
+        DEFAULT: "#F5F5F7",
+        surface: "#FFFFFF",
+        line: "#D2D2D7",
+        soft: "rgba(0, 0, 0, 0.04)",
       },
-      grey: "#9C9C9C",
-      gold: { DEFAULT: "#C6A15B", soft: "rgba(198,161,91,0.14)" },
-      congo: "#1F6B4E",
+      ink: {
+        DEFAULT: "#1D1D1F",
+        raised: "#000000",
+        line: "rgba(255, 255, 255, 0.16)",
+        soft: "rgba(255, 255, 255, 0.08)",
+      },
+      white: "#FFFFFF",
+      black: "#000000",
+      muted: "#6E6E73",
+      "muted-aa": "#6E6E73",
+      "muted-dark": "#A1A1A6",
+      border: "#D2D2D7",
+      accent: {
+        DEFAULT: "#0071E3",
+        hover: "#0077ED",
+        link: "#0066CC",
+        dark: "#2997FF",
+        soft: "rgba(0, 113, 227, 0.08)",
+      },
+      // Legacy aliases for /carte & /rib compatibility
+      grey: "#6E6E73",
+      gold: { DEFAULT: "#0071E3", soft: "rgba(0, 113, 227, 0.08)" },
     },
-    borderRadius: { none: "0", sm: "2px", DEFAULT: "4px", full: "9999px" },
+    borderRadius: {
+      none: "0",
+      xs: "4px",
+      sm: "8px",
+      DEFAULT: "12px",
+      md: "12px",
+      lg: "18px",
+      xl: "28px",
+      full: "9999px",
+    },
     fontFamily: {
-      display: ["var(--font-sans)", "system-ui", "sans-serif"],
-      sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-      mono: ["var(--font-sans)", "system-ui", "sans-serif"],
+      display: ["var(--font-apple)"],
+      sans: ["var(--font-apple)"],
+      serif: ["var(--font-apple)"],
+      mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
     },
     extend: {
       fontSize: {
-        // fluid editorial scale — every heading on the site comes from here
-        mega: ["clamp(3rem, 9.2vw, 9.75rem)", { lineHeight: "0.9", letterSpacing: "-0.045em" }],
-        display: ["clamp(2.5rem, 6.2vw, 6rem)", { lineHeight: "0.94", letterSpacing: "-0.04em" }],
-        title: ["clamp(2rem, 4.2vw, 3.75rem)", { lineHeight: "1", letterSpacing: "-0.035em" }],
-        heading: ["clamp(1.375rem, 2.2vw, 2rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
-        lead: ["clamp(1.02rem, 1.35vw, 1.28rem)", { lineHeight: "1.62", letterSpacing: "-0.01em" }],
+        mega: ["clamp(3rem, 8vw, 6rem)", { lineHeight: "1.05", letterSpacing: "-0.015em" }],
+        display: ["clamp(2.5rem, 5.6vw, 4.5rem)", { lineHeight: "1.07", letterSpacing: "-0.015em" }],
+        title: ["clamp(2rem, 3.8vw, 3rem)", { lineHeight: "1.1", letterSpacing: "-0.01em" }],
+        heading: ["clamp(1.3rem, 1.9vw, 1.75rem)", { lineHeight: "1.18", letterSpacing: "-0.005em" }],
+        lead: ["clamp(1.1rem, 1.4vw, 1.3125rem)", { lineHeight: "1.5", letterSpacing: "0" }],
         meta: ["0.8125rem", { lineHeight: "1.35", letterSpacing: "0" }],
       },
       spacing: {
         gutter: "clamp(1.25rem, 4.2vw, 4.5rem)",
-        section: "clamp(5.5rem, 11vw, 11rem)",
+        section: "clamp(5rem, 10vw, 9.5rem)",
       },
-      maxWidth: { shell: "1680px", measure: "62ch" },
-      transitionTimingFunction: { expo: "cubic-bezier(0.16, 1, 0.3, 1)" },
+      maxWidth: {
+        shell: "1680px",
+        measure: "62ch",
+      },
+      transitionTimingFunction: {
+        expo: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
     },
   },
   plugins: [],
 };
+
 export default config;

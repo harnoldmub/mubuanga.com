@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Inter } from "next/font/google";
 
 import "./globals.css";
 import { profile } from "@/data/profile";
-import { defaultDescription, identityJsonLd, JsonLd, metadataBase, siteName } from "@/lib/seo";
+import { defaultDescription, identityJsonLd, JsonLd, metadataBase, shareImage, siteName } from "@/lib/seo";
 
-// One family for everything: Inter Tight holds a tight display setting and
-// stays readable at body size, so hierarchy comes from size and weight alone.
-const sans = Inter_Tight({
-  variable: "--font-sans",
+// Apple's own system face (SF Pro) on Apple devices; Inter, its closest open
+// cousin, everywhere else. The stack itself lives in globals.css.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: "Arnold Mubuanga — Développeur, chef de projet, plateformes digitales",
-    template: `%s — ${profile.shortName}`,
+    default: "Arnold Mubuanga — Développeur, chef de projet & créateur de solutions numériques",
+    template: `%s — ${profile.name}`,
   },
   description: defaultDescription,
   applicationName: siteName,
@@ -27,35 +27,33 @@ export const metadata: Metadata = {
   publisher: profile.name,
   category: "technology",
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true, "max-image-preview": "none" },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: {
     type: "website",
     locale: "fr_FR",
     siteName,
-    title: "Arnold Mubuanga — Développeur, chef de projet, plateformes digitales",
+    title: "Arnold Mubuanga — Développeur, chef de projet & créateur de solutions numériques",
     description: defaultDescription,
+    images: [shareImage],
   },
   twitter: {
     card: "summary",
-    title: "Arnold Mubuanga — Développeur, chef de projet, plateformes digitales",
+    title: "Arnold Mubuanga — Développeur, chef de projet & créateur de solutions numériques",
     description: defaultDescription,
+    images: [shareImage.url],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
-  colorScheme: "dark",
+  themeColor: "#FFFFFF",
+  colorScheme: "light",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={sans.variable} suppressHydrationWarning>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
       <head>
-        {/*
-          Marks the document as scripted before first paint. Every hidden
-          reveal start-state is scoped to `.js`, so without JavaScript the page
-          renders finished instead of blank.
-        */}
         <script
           dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js")` }}
         />

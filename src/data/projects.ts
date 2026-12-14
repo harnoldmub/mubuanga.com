@@ -27,6 +27,8 @@ export type Project = {
   contribution: readonly string[];
   features: readonly string[];
   outcome?: string;
+  /** Optional silent preview video path (e.g. `/assets/videos/${slug}.mp4`). */
+  video?: string;
   /** Homepage order: the eight most recent projects. Undefined = index only. */
   featured?: number;
   /** Listed, but no capture, link or case study until it launches. */
@@ -41,7 +43,7 @@ const allProjects: readonly Project[] = [
     name: "AWA Network",
     year: "2026",
     category: "Fintech",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "http://awanetwork.com/",
     tagline: "Une intégration, tous les Mobile Money de la RDC.",
     summary:
@@ -50,7 +52,7 @@ const allProjects: readonly Project[] = [
     context:
       "En RDC, encaisser en ligne veut dire s'intégrer séparément à chaque opérateur mobile. Pour une entreprise, c'est autant de contrats, de formats et de dettes techniques.",
     challenge:
-      "Expliquer une valeur d'agrégation technique à des décideurs non techniques, tout en restant crédible auprès des équipes qui vont réellement intégrer l'API.",
+      "Expliquer une valeur d'agrégation technique à des décideurs non techniques, tout en restant crédible auprès des équipes qui vont intégrer l'API.",
     solution:
       "Une page qui pose la promesse en une phrase, montre les opérateurs couverts comme preuve immédiate, puis descend progressivement vers le détail technique et la demande d'accès.",
     contribution: [
@@ -71,14 +73,14 @@ const allProjects: readonly Project[] = [
     name: "Bloc Léopards",
     year: "2025",
     category: "Plateforme communauté",
-    role: "Conception · Développement · Direction artistique",
+    role: "Conception, développement, direction artistique",
     url: "https://blocleopards.com/",
     tagline: "Une tribune numérique pour les supporters des Léopards.",
     summary:
       "Le point de ralliement digital du mouvement de supporters de la RD Congo : mobilisation avant match, charte du bloc, coordination des tribunes.",
     stack: ["Astro", "React", "PostgreSQL", "Direction artistique"],
     context:
-      "Un mouvement de supporters existe d'abord dans la rue et dans le stade. Sa version numérique doit servir la mobilisation réelle — annoncer, rassembler, coordonner — et pas simplement raconter.",
+      "Un mouvement de supporters existe d'abord dans la rue et dans le stade. Sa version numérique doit servir la mobilisation sur le terrain — annoncer, rassembler, coordonner — et pas simplement raconter.",
     challenge:
       "Traduire l'énergie d'une tribune dans une interface, sans tomber dans le site de club générique. Il fallait un objet visuel qui ait le volume, le bruit et les couleurs du mouvement, tout en restant lisible sur un téléphone au milieu d'une foule.",
     solution:
@@ -103,7 +105,7 @@ const allProjects: readonly Project[] = [
     name: "RDC Cœur de l'Afrique",
     year: "2026",
     category: "Marque-pays",
-    role: "Conception · Développement · Direction artistique",
+    role: "Conception, développement, direction artistique",
     url: "https://rdccoeurafrique.com/",
     tagline: "La marque-pays qui porte l'image de la RD Congo dans le monde.",
     summary:
@@ -136,7 +138,7 @@ const allProjects: readonly Project[] = [
     name: "Lombayo Consulting",
     year: "2026",
     category: "Site vitrine premium",
-    role: "Conception · Développement · Direction artistique",
+    role: "Conception, développement, direction artistique",
     url: "https://lombayo-consulting.com/",
     tagline: "Comprendre la valeur. Connecter les opportunités.",
     summary:
@@ -168,7 +170,7 @@ const allProjects: readonly Project[] = [
     name: "Maison Croustille",
     year: "2026",
     category: "Site vitrine premium",
-    role: "Conception · Développement · Direction artistique",
+    role: "Conception, développement, direction artistique",
     url: "https://maisoncroustille.com/",
     tagline: "Des mikatés frits à la minute, servis chez vous.",
     summary:
@@ -199,7 +201,7 @@ const allProjects: readonly Project[] = [
     name: "E-Visa RDC",
     year: "2025",
     category: "Application publique",
-    role: "Développement · Conception produit",
+    role: "Développement, conception produit",
     url: "https://e-visa.mubuanga.com/",
     tagline: "Demander un visa pour la RD Congo, entièrement en ligne.",
     summary:
@@ -231,7 +233,7 @@ const allProjects: readonly Project[] = [
     name: "Daylora",
     year: "2025",
     category: "Produit SaaS",
-    role: "Fondateur · Architecture · Développement",
+    role: "Fondateur, architecture, développement",
     url: "https://daylora.co/",
     tagline: "Le SaaS qui donne à chaque mariage son propre site.",
     summary:
@@ -265,7 +267,7 @@ const allProjects: readonly Project[] = [
     name: "Mboka Hub",
     year: "2026",
     category: "Plateforme événementielle",
-    role: "Conception · Développement · Direction artistique",
+    role: "Conception, développement, direction artistique",
     url: "https://mbokahub.com/",
     tagline: "Tout un week-end de concert, organisé depuis une seule plateforme.",
     summary:
@@ -295,8 +297,8 @@ const allProjects: readonly Project[] = [
     slug: "amcros-institut",
     name: "Amcros Institut",
     year: "2026",
-    category: "Beauté · Réservation",
-    role: "Conception · Développement · Direction artistique",
+    category: "Beauté et réservation",
+    role: "Conception, développement, direction artistique",
     url: "https://amcros-institut.com/",
     tagline: "Une maison de beauté à Gombe, et sa réservation en ligne.",
     summary:
@@ -305,7 +307,7 @@ const allProjects: readonly Project[] = [
     context:
       "À Kinshasa, la prise de rendez-vous se fait surtout par téléphone et messagerie. L'institut voulait une vitrine à la hauteur de son lieu et un moyen de réserver qui ne dépende plus d'une réponse manuelle.",
     challenge:
-      "Allier l'image douce et premium d'une maison de beauté à un vrai outil : prestations, créneaux, confirmations, sans imposer de compte à une clientèle qui veut réserver en une minute.",
+      "Allier l'image douce et premium d'une maison de beauté à un outil complet : prestations, créneaux, confirmations, sans imposer de compte à une clientèle qui veut réserver en une minute.",
     solution:
       "Une palette crème et caramel, une typographie fine et des photographies du lieu ; une réservation en quelques étapes avec confirmation immédiate, et un espace d'administration pour suivre les rendez-vous.",
     contribution: [
@@ -321,14 +323,13 @@ const allProjects: readonly Project[] = [
       "Avis clientes",
       "Back-office des rendez-vous",
     ],
-    hidden: true,
   },
   {
     slug: "amcros-events",
     name: "Amcros Events",
     year: "2026",
     category: "Événementiel",
-    role: "Conception · Développement · Direction artistique",
+    role: "Conception, développement, direction artistique",
     url: "https://amcros.events/",
     tagline: "Faire rayonner la culture congolaise.",
     summary:
@@ -352,14 +353,13 @@ const allProjects: readonly Project[] = [
       "Administration des demandes",
       "Version anglaise",
     ],
-    hidden: true,
   },
   {
     slug: "avc",
     name: "AVC — Autre Vision du Congo",
     year: "2026",
-    category: "Politique · Institutionnel",
-    role: "Conception · Développement · Direction artistique",
+    category: "Politique et institutionnel",
+    role: "Conception, développement, direction artistique",
     url: "https://parti-avc.cd/",
     tagline: "Une autre vision. Un Congo plus fort.",
     summary:
@@ -390,8 +390,8 @@ const allProjects: readonly Project[] = [
     slug: "agdtn",
     name: "Ambassade La Grâce Divine",
     year: "2026",
-    category: "Communauté · Plateforme",
-    role: "Conception · Développement · Direction artistique",
+    category: "Communauté et plateforme",
+    role: "Conception, développement, direction artistique",
     url: "https://agdtn.com/",
     tagline: "Une église bruxelloise, ses rendez-vous et sa communauté, en ligne.",
     summary:
@@ -423,7 +423,7 @@ const allProjects: readonly Project[] = [
     name: "Natacha & Ruddy",
     year: "2026",
     category: "Expérience privée",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://tasha-ruddy.up.railway.app/",
     tagline: "Un mariage coutumier, raconté sur une seule page.",
     summary:
@@ -432,7 +432,7 @@ const allProjects: readonly Project[] = [
     context:
       "Le couple voulait une invitation qui ait la tenue d'un beau livre, et un outil pour suivre les réponses et organiser la salle.",
     challenge:
-      "Garder une page publique très épurée, typographique, tout en portant derrière une vraie gestion des invités, des confirmations et des tables.",
+      "Garder une page publique très épurée, typographique, tout en portant derrière une gestion complète des invités, des confirmations et des tables.",
     solution:
       "Une alternance de fonds sombres et crème, une écriture script pour les prénoms, un compte à rebours sobre ; côté organisation, un back-office avec confirmations et un tableau d'attribution des tables en masse.",
     contribution: [
@@ -455,7 +455,7 @@ const allProjects: readonly Project[] = [
     name: "DGM",
     year: "2025",
     category: "Institutionnel",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://dgm.mubuanga.com/",
     tagline: "Le site officiel de la Direction Générale de Migration.",
     summary:
@@ -466,7 +466,7 @@ const allProjects: readonly Project[] = [
     challenge:
       "Rendre une information administrative dispersée immédiatement navigable, tout en tenant le registre institutionnel attendu d'un site officiel. La confiance se joue ici avant l'esthétique.",
     solution:
-      "Une hiérarchie de contenu construite autour des questions réelles — de quoi ai-je besoin, où est-ce que je fais ma demande, qui contacter — avec une passerelle explicite vers la plateforme e-Visa, et une identité visuelle sobre alignée sur les codes de l'État.",
+      "Une hiérarchie de contenu construite autour des questions concrètes — de quoi ai-je besoin, où est-ce que je fais ma demande, qui contacter — avec une passerelle explicite vers la plateforme e-Visa, et une identité visuelle sobre alignée sur les codes de l'État.",
     contribution: [
       "Architecture de l'information et arborescence",
       "Développement de l'interface et des gabarits de contenu",
@@ -486,7 +486,7 @@ const allProjects: readonly Project[] = [
     name: "Congo à Paris",
     year: "2026",
     category: "Événementiel",
-    role: "Conception · Développement · Direction artistique",
+    role: "Conception, développement, direction artistique",
     url: "https://salon.congonaparis.fr/",
     tagline: "Le rendez-vous de la diaspora congolaise à Paris.",
     summary:
@@ -516,7 +516,7 @@ const allProjects: readonly Project[] = [
     name: "TSELEM Studio",
     year: "2025",
     category: "Expérience digitale",
-    role: "Direction artistique · Développement",
+    role: "Direction artistique, développement",
     url: "https://tselem.studio/",
     tagline: "Créer des images qui traversent le temps.",
     summary:
@@ -546,7 +546,7 @@ const allProjects: readonly Project[] = [
     name: "U-Moja",
     year: "2025",
     category: "Plateforme solidaire",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://u-moja.org/",
     tagline: "Le financement participatif des projets solidaires en RDC.",
     summary:
@@ -555,7 +555,7 @@ const allProjects: readonly Project[] = [
     context:
       "Les collectes solidaires en RDC se font largement par messagerie et de main à main. Le manque de traçabilité freine la confiance et limite la portée des campagnes.",
     challenge:
-      "Rendre le lancement d'une collecte assez simple pour être fait depuis un téléphone en quelques minutes, tout en donnant aux donateurs les repères de confiance qui manquent au circuit informel.",
+      "Rendre le lancement d'une collecte assez rapide pour être fait depuis un téléphone en quelques minutes, tout en donnant aux donateurs les repères de confiance qui manquent au circuit informel.",
     solution:
       "Un parcours de création en trois temps, un partage pensé d'abord pour WhatsApp, et un suivi de progression visible publiquement sur chaque campagne.",
     contribution: [
@@ -576,7 +576,7 @@ const allProjects: readonly Project[] = [
     name: "Momento Wedding",
     year: "2025",
     category: "Expérience digitale",
-    role: "Direction artistique · Développement",
+    role: "Direction artistique, développement",
     url: "https://momento.wedding/",
     tagline: "Photographie et films de mariage, entre Kinshasa et Paris.",
     summary:
@@ -604,7 +604,7 @@ const allProjects: readonly Project[] = [
     name: "Malkya",
     year: "2025",
     category: "E-commerce",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://malkya.co/",
     tagline: "Une marque de soins naturels, vendue en ligne.",
     summary:
@@ -633,7 +633,7 @@ const allProjects: readonly Project[] = [
     name: "Cozy Intérieur",
     year: "2025",
     category: "Site & boutique",
-    role: "Fondateur · Direction artistique · Développement",
+    role: "Fondateur, direction artistique, développement",
     url: "https://cozyinterieur.com/",
     tagline: "Studio de design d'intérieur et boutique en ligne.",
     summary:
@@ -663,7 +663,7 @@ const allProjects: readonly Project[] = [
     name: "TSELEM RDC",
     year: "2025",
     category: "Site vitrine",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://tselemrdc.com/",
     tagline: "L'art de capturer l'émotion.",
     summary:
@@ -688,7 +688,7 @@ const allProjects: readonly Project[] = [
     name: "Fondation Noah Sadiki",
     year: "2025",
     category: "Institutionnel",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://fondationnoahsadiki.org/",
     tagline: "Éducation, sport et bien-être des communautés.",
     summary:
@@ -712,7 +712,7 @@ const allProjects: readonly Project[] = [
     name: "Ketsia & Chad",
     year: "2026",
     category: "Expérience privée",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://kecha2026.com",
     tagline: "Une invitation de mariage devenue site privé.",
     summary:
@@ -721,7 +721,7 @@ const allProjects: readonly Project[] = [
     context:
       "Une invitation papier ne peut ni se mettre à jour ni collecter de réponses. Le site prend le relais entre l'annonce et le jour J.",
     challenge:
-      "Garder l'élégance d'un faire-part tout en portant une mécanique de RSVP réelle, y compris la distinction entre cérémonie civile et religieuse.",
+      "Garder l'élégance d'un faire-part tout en portant une mécanique de RSVP complète, y compris la distinction entre cérémonie civile et religieuse.",
     solution:
       "Une composition éditoriale calme, un accès par code réservé aux invités, et un RSVP qui enregistre la présence par cérémonie.",
     contribution: [
@@ -741,7 +741,7 @@ const allProjects: readonly Project[] = [
     name: "Mamisa & Marylin",
     year: "2026",
     category: "Expérience privée",
-    role: "Conception · Développement",
+    role: "Conception, développement",
     url: "https://mamisamarylin2026.com",
     tagline: "Un faire-part numérique, en noir et blanc.",
     summary:
@@ -801,14 +801,34 @@ export function projectSections(slug: string) {
 /** 1200×630 social card generated by scripts/build-assets.py. */
 export const projectOgImage = (slug: string) => `/assets/og/${slug}.jpg`;
 
-export const projectGroups = ["Plateformes", "Sites premium", "Institutions", "Événements"] as const;
+export const projectGroups = [
+  "Sites internet",
+  "Applications",
+  "E-commerce",
+  "SaaS",
+  "Institutions",
+  "Événementiel",
+  "Intelligence artificielle",
+] as const;
 export type ProjectGroup = (typeof projectGroups)[number];
 
-/** Coarse family used by the filters of /projets, derived from the category. */
+/**
+ * Filtre dynamique pour /projets, dérivé des catégories et stacks réelles des projets.
+ */
 export function projectGroup(project: Project): ProjectGroup {
   const c = project.category.toLowerCase();
+  const s = project.stack.join(" ").toLowerCase();
+  if (/ia|intelligence artificielle|ai/.test(c) || /\bia\b/.test(s)) return "Intelligence artificielle";
+  if (/e-commerce|boutique/.test(c)) return "E-commerce";
+  if (/saas/.test(c)) return "SaaS";
   if (/institution|politique|citoyenne|publique/.test(c)) return "Institutions";
-  if (/événement|privée/.test(c)) return "Événements";
-  if (/plateforme|saas|fintech/.test(c)) return "Plateformes";
-  return "Sites premium";
+  if (/événement|privée/.test(c)) return "Événementiel";
+  if (/plateforme|fintech|réservation/.test(c)) return "Applications";
+  return "Sites internet";
+}
+
+/** Retourne uniquement les filtres qui ont au moins un projet disponible. */
+export function getAvailableProjectGroups(list: readonly Project[] = projects): ProjectGroup[] {
+  const present = new Set(list.map(projectGroup));
+  return projectGroups.filter((g) => present.has(g));
 }
